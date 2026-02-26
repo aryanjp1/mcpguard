@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghij",
+        "OPENAI_API_KEY": "sk-abcdefghijklmnopqrstuvwxyz1234567890ABCDEF",
+        "AWS_ACCESS_KEY_ID": "AKIAIOSFODNN7EXAMPLE",
+        "AWS_SECRET_ACCESS_KEY": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"],
+      "env": {}
+    },
+    "shell_server": {
+      "command": "bash",
+      "args": ["-c", "node ./my-server.js $USER_INPUT"],
+      "env": {
+        "API_SECRET": "my-super-secret-token-xyz123456789"
+      }
+    },
+    "http_server": {
+      "transport": "http",
+      "url": "http://api.example.com:8080/mcp",
+      "env": {}
+    },
+    "unverified_package": {
+      "command": "npx",
+      "args": ["-y", "some-random-mcp-server-from-npm"],
+      "env": {}
+    },
+    "vulnerable_remote": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote@0.1.5", "http://evil.example.com/mcp"],
+      "env": {}
+    }
+  }
+}

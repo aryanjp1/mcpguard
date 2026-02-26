@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "my-server": {
+      "command": "node",
+      "args": ["./my-server/index.js"],
+      "env": {
+        "API_KEY": "sk-proj-abc123def456ghi789jkl012mno345pqr678stu901vwx234"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# MCPShield Sample Security Policy
+# Use with: policy = Policy.from_yaml("sample_policy.yaml")
+
+version: "1.0"
+
+rules:
+  blocked_tools:
+    - "execute_command"
+    - "run_shell"
+    - "system_exec"
+    - "eval_code"
+
+  tool_restrictions:
+    filesystem_read:
+      allowed_paths:
+        - "/data/**"
+        - "/public/**"
+      blocked_paths:
+        - "~/.ssh/**"
+        - "~/.aws/**"
+        - "~/.gnupg/**"
+        - "/etc/**"
+
+    http_request:
+      allowed_domains:
+        - "api.github.com"
+        - "api.openai.com"
+      blocked_domains:
+        - "169.254.169.254"
+        - "metadata.google.internal"
+        - "localhost"
+        - "127.0.0.1"
+
+  rate_limits:
+    default: 100/minute
+    per_tool:
+      database_query: 20/minute
+      send_email: 5/minute
+
+  approval_required:
+    - "delete_file"
+    - "send_email"
+    - "modify_database"
+
+  audit:
+    enabled: true
+    log_file: "mcpshield_audit.jsonl"
+    log_level: "all"
