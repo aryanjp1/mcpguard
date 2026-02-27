@@ -1,35 +1,35 @@
-# MCPShield
+# MCPGuard
 
-[![PyPI version](https://img.shields.io/pypi/v/mcpshield.svg)](https://pypi.org/project/mcpshield/)
-[![Python versions](https://img.shields.io/pypi/pyversions/mcpshield.svg)](https://pypi.org/project/mcpshield/)
+[![PyPI version](https://img.shields.io/pypi/v/mcpguard.svg)](https://pypi.org/project/mcpguard/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcpguard.svg)](https://pypi.org/project/mcpguard/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/aryanjp1/mcpshield/actions/workflows/ci.yml/badge.svg)](https://github.com/aryanjp1/mcpshield/actions/workflows/ci.yml)
+[![CI](https://github.com/aryanjp1/mcpguard/actions/workflows/ci.yml/badge.svg)](https://github.com/aryanjp1/mcpguard/actions/workflows/ci.yml)
 
 **Security scanner and runtime protection for MCP servers.**
 
-MCP is becoming the TCP/IP of AI agents. MCPShield makes sure it doesn't become the next Log4j.
+MCP is becoming the TCP/IP of AI agents. MCPGuard makes sure it doesn't become the next Log4j.
 
-MCPShield scans your MCP server configurations for the vulnerabilities in the [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/) and provides runtime middleware to enforce security policies on every tool call. It works without a running server — pure static analysis of your config files.
+MCPGuard scans your MCP server configurations for the vulnerabilities in the [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/) and provides runtime middleware to enforce security policies on every tool call. It works without a running server — pure static analysis of your config files.
 
 ---
 
 ## Install
 
 ```bash
-pip install mcpshield
+pip install mcpguard
 ```
 
 ## Quick Start
 
 ```bash
 # Scan your Claude Desktop or Cursor MCP config (auto-detected)
-mcpshield scan
+mcpguard scan
 
 # Scan a specific config
-mcpshield scan --config ./claude_desktop_config.json
+mcpguard scan --config ./claude_desktop_config.json
 
 # Get a JSON report
-mcpshield scan --format json --output report.json
+mcpguard scan --format json --output report.json
 ```
 
 Programmatic usage:
@@ -47,7 +47,7 @@ for finding in result.sorted_findings():
 
 ## What It Detects
 
-MCPShield covers all 10 categories of the OWASP MCP Top 10:
+MCPGuard covers all 10 categories of the OWASP MCP Top 10:
 
 | Rule      | Severity | OWASP | Description                                        |
 |-----------|----------|-------|----------------------------------------------------|
@@ -70,32 +70,32 @@ MCPShield covers all 10 categories of the OWASP MCP Top 10:
 
 ```bash
 # Scan auto-detected config
-mcpshield scan
+mcpguard scan
 
 # Scan specific file
-mcpshield scan --config ./mcp-config.json
+mcpguard scan --config ./mcp-config.json
 
 # Output formats
-mcpshield scan --format json --output report.json
-mcpshield scan --format sarif --output report.sarif   # GitHub Security tab
-mcpshield scan --format html --output report.html     # Shareable HTML
+mcpguard scan --format json --output report.json
+mcpguard scan --format sarif --output report.sarif   # GitHub Security tab
+mcpguard scan --format html --output report.html     # Shareable HTML
 
 # Fail CI on critical/high findings
-mcpshield scan --fail-on critical
-mcpshield scan --fail-on high
+mcpguard scan --fail-on critical
+mcpguard scan --fail-on high
 
 # Skip specific rules
-mcpshield scan --skip-rules MCPS-009,MCPS-011
+mcpguard scan --skip-rules MCPS-009,MCPS-011
 
 # Check a package against the vulnerability database
-mcpshield check-package mcp-remote
-mcpshield check-package mcp-remote@0.1.7
+mcpguard check-package mcp-remote
+mcpguard check-package mcp-remote@0.1.7
 
 # Generate a starter policy file
-mcpshield init-policy --output policy.yaml
+mcpguard init-policy --output policy.yaml
 
 # Validate an existing policy
-mcpshield validate-policy policy.yaml
+mcpguard validate-policy policy.yaml
 ```
 
 ---
@@ -158,7 +158,7 @@ rules:
 
   audit:
     enabled: true
-    log_file: "mcpshield_audit.jsonl"
+    log_file: "mcpguard_audit.jsonl"
     log_level: "all"
 ```
 
@@ -174,22 +174,22 @@ name: MCP Security Scan
 on: [push, pull_request]
 
 jobs:
-  mcpshield:
+  mcpguard:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install mcpshield
+      - run: pip install mcpguard
       - name: Scan MCP config
-        run: mcpshield scan --config ./claude_desktop_config.json --fail-on high
+        run: mcpguard scan --config ./claude_desktop_config.json --fail-on high
       - name: Generate SARIF report
-        run: mcpshield scan --config ./claude_desktop_config.json --format sarif --output mcpshield.sarif
+        run: mcpguard scan --config ./claude_desktop_config.json --format sarif --output mcpguard.sarif
       - name: Upload to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: mcpshield.sarif
+          sarif_file: mcpguard.sarif
 ```
 
 ---
@@ -235,7 +235,7 @@ engine = ScanEngine(rules=DEFAULT_RULES + [MyCustomRule])
 
 ## Security Score
 
-MCPShield computes a score from 0-100:
+MCPGuard computes a score from 0-100:
 
 | Score   | Rating    |
 |---------|-----------|
@@ -260,7 +260,7 @@ Each CRITICAL finding deducts 25 points, HIGH deducts 15, MEDIUM deducts 8, LOW 
 
 ## Contributing
 
-Issues and pull requests welcome at [github.com/aryanjp1/mcpshield](https://github.com/aryanjp1/mcpshield).
+Issues and pull requests welcome at [github.com/aryanjp1/mcpguard](https://github.com/aryanjp1/mcpguard).
 
 To run the test suite:
 

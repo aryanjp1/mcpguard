@@ -113,7 +113,7 @@ class LoggingGapsRule(BaseRule):
                         "Enable structured audit logging for this MCP server. "
                         "At minimum, log: tool name, arguments (redacted for secrets), "
                         "caller identity, timestamp, and result status. Use JSON Lines "
-                        "format for easy parsing. Consider using MCPShield's built-in "
+                        "format for easy parsing. Consider using MCPGuard's built-in "
                         "audit_logger as a wrapper around your server. Store logs in "
                         "a write-once location and set a retention policy."
                         + (

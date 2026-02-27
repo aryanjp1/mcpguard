@@ -82,7 +82,7 @@ class AuditConfig(BaseModel):
     """
 
     enabled: bool = True
-    log_file: str = "mcpshield_audit.jsonl"
+    log_file: str = "mcpguard_audit.jsonl"
     log_level: str = "all"
 
 
@@ -211,7 +211,7 @@ class Policy(BaseModel):
                     ),
                 },
                 approval_required=["delete_file", "send_email", "modify_database"],
-                audit=AuditConfig(enabled=True, log_file="mcpshield_audit.jsonl"),
+                audit=AuditConfig(enabled=True, log_file="mcpguard_audit.jsonl"),
             ),
         )
 

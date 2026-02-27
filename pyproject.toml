@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mcpshield"
+name = "mcpguard"
 version = "0.1.0"
 description = "Security scanner and runtime protection for MCP (Model Context Protocol) servers"
 readme = "README.md"
@@ -43,13 +43,13 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/aryanjp1/mcpshield"
-Repository = "https://github.com/aryanjp1/mcpshield"
-Issues = "https://github.com/aryanjp1/mcpshield/issues"
-Changelog = "https://github.com/aryanjp1/mcpshield/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/aryanjp1/mcpguard"
+Repository = "https://github.com/aryanjp1/mcpguard"
+Issues = "https://github.com/aryanjp1/mcpguard/issues"
+Changelog = "https://github.com/aryanjp1/mcpguard/blob/main/CHANGELOG.md"
 
 [project.scripts]
-mcpshield = "mcpshield.cli:cli"
+mcpguard = "mcpshield.cli:cli"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -79,6 +79,7 @@ addopts = "--tb=short"
 
 [tool.coverage.run]
 source = ["src/mcpshield"]
+# Python package import name remains "mcpshield"; PyPI distribution name is "mcp-shield"
 omit = ["*/tests/*"]
 
 [tool.coverage.report]

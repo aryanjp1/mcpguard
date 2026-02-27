@@ -51,7 +51,7 @@ def render_scan_result(
     console.print(
         Panel(
             Text.assemble(
-                Text("MCPShield", style="bold white"),
+                Text("MCPGuard", style="bold white"),
                 Text(" v0.1.0\n", style="dim white"),
                 Text("MCP Server Security Scanner", style="dim cyan"),
                 justify="center",

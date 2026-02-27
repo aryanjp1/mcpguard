@@ -17,8 +17,8 @@ def main() -> None:
     render_scan_result(result)
 
     # Write JSON report
-    write_json_report(result, Path("mcpshield-report.json"))
-    print(f"Report saved: mcpshield-report.json")
+    write_json_report(result, Path("mcpguard-report.json"))
+    print(f"Report saved: mcpguard-report.json")
     print(f"Score: {result.score}/100  Rating: {result.rating}")
 
 

@@ -19,7 +19,7 @@ def runner() -> CliRunner:
 def test_cli_help(runner: CliRunner) -> None:
     result = runner.invoke(cli, ["--help"])
     assert result.exit_code == 0
-    assert "MCPShield" in result.output
+    assert "MCPGuard" in result.output
 
 
 def test_cli_version(runner: CliRunner) -> None:
@@ -31,7 +31,7 @@ def test_cli_version(runner: CliRunner) -> None:
 def test_scan_command_with_config(runner: CliRunner, vulnerable_config_path: Path) -> None:
     result = runner.invoke(cli, ["scan", "--config", str(vulnerable_config_path)])
     assert result.exit_code == 0
-    assert "MCPShield" in result.output
+    assert "MCPGuard" in result.output
 
 
 def test_scan_command_json_output(runner: CliRunner, vulnerable_config_path: Path, tmp_path: Path) -> None:
@@ -76,7 +76,7 @@ def test_scan_command_html_output(runner: CliRunner, vulnerable_config_path: Pat
     )
     assert result.exit_code == 0
     assert output_file.exists()
-    assert "MCPShield" in output_file.read_text()
+    assert "MCPGuard" in output_file.read_text()
 
 
 def test_scan_command_fail_on_critical(runner: CliRunner, vulnerable_config_path: Path) -> None:

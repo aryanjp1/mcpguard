@@ -1,4 +1,4 @@
-# MCPShield Sample Security Policy
+# MCPGuard Sample Security Policy
 # Use with: policy = Policy.from_yaml("sample_policy.yaml")
 
 version: "1.0"
@@ -44,5 +44,5 @@ rules:
 
   audit:
     enabled: true
-    log_file: "mcpshield_audit.jsonl"
+    log_file: "mcpguard_audit.jsonl"
     log_level: "all"

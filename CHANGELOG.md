@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MCPShield are documented here.
+All notable changes to MCPGuard are documented here.
 
 ## [0.1.0] - 2026-02-26
 

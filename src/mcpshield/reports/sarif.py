@@ -53,9 +53,9 @@ def generate_sarif(result: ScanResult) -> dict[str, Any]:
             {
                 "tool": {
                     "driver": {
-                        "name": "MCPShield",
+                        "name": "MCPGuard",
                         "version": "0.1.0",
-                        "informationUri": "https://github.com/aryanjp1/mcpshield",
+                        "informationUri": "https://github.com/aryanjp1/mcpguard",
                         "rules": rules,
                     }
                 },

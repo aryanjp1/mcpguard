@@ -49,7 +49,7 @@ dmypy.json
 
 # Secrets / audit logs
 *.jsonl
-mcpshield_audit.jsonl
-mcpshield-report-*.json
-mcpshield-report-*.sarif
-mcpshield-report-*.html
+mcpguard_audit.jsonl
+mcpguard-report-*.json
+mcpguard-report-*.sarif
+mcpguard-report-*.html

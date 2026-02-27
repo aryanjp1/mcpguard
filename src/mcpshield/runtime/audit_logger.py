@@ -85,13 +85,13 @@ class AuditLogger:
         redact_args: Whether to redact secret-like values from arguments.
 
     Example:
-        logger = AuditLogger("mcpshield_audit.jsonl")
+        logger = AuditLogger("mcpguard_audit.jsonl")
         logger.log_tool_call("filesystem_read", {"path": "/data/file.txt"})
     """
 
     def __init__(
         self,
-        log_file: str = "mcpshield_audit.jsonl",
+        log_file: str = "mcpguard_audit.jsonl",
         log_level: str = "all",
         redact_args: bool = True,
     ) -> None:

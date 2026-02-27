@@ -53,7 +53,7 @@ def test_sarif_has_runs(scan_result: ScanResult) -> None:
 def test_sarif_tool_name(scan_result: ScanResult) -> None:
     sarif = generate_sarif(scan_result)
     tool = sarif["runs"][0]["tool"]["driver"]
-    assert tool["name"] == "MCPShield"
+    assert tool["name"] == "MCPGuard"
 
 
 def test_sarif_results_match_findings(scan_result: ScanResult) -> None:
@@ -72,7 +72,7 @@ def test_sarif_rules_deduplicated(scan_result: ScanResult) -> None:
 def test_html_report_is_valid_html(scan_result: ScanResult) -> None:
     html = generate_html_report(scan_result)
     assert html.startswith("<!DOCTYPE html>")
-    assert "<title>MCPShield Security Report</title>" in html
+    assert "<title>MCPGuard Security Report</title>" in html
 
 
 def test_html_report_contains_score(scan_result: ScanResult) -> None:
@@ -127,4 +127,4 @@ def test_write_html_report(tmp_path: Path, scan_result: ScanResult) -> None:
     output = tmp_path / "report.html"
     write_html_report(scan_result, output)
     assert output.exists()
-    assert "MCPShield" in output.read_text()
+    assert "MCPGuard" in output.read_text()
